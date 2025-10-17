@@ -2,10 +2,10 @@ let humanScore = 0;
 let computerScore = 0;
 
 function getComputerChoice() {
-  let compChoice = Math.floor(Math.random() * 3) + 1;
-  if (compChoice === 1) {
+  let computerChoice = Math.floor(Math.random() * 3);
+  if (computerChoice === 0) {
     return "Rock";
-  } else if (compChoice === 2) {
+  } else if (computerChoice === 1) {
     return "Paper";
   } else {
     return "Scissors";
@@ -13,17 +13,42 @@ function getComputerChoice() {
 }
 
 function getHumanChoice() {
-    let humanChoice = prompt("Rock, Paper or Scissors?");
-    if (humanChoice = "Rock") {
+    let humanChoice = prompt("Rock, Paper or Scissors?").trim().toLowerCase();
+    if (humanChoice === "rock") {
     return "Rock";
-    } else if (humanChoice = "Paper") {
+    } else if (humanChoice === "paper") {
         return "Paper";
-    } else if (humanChoice = "Scissors") {
+    } else if (humanChoice === "scissors") {
         return "Scissors"
     } else {
-        return "";
+        return null;
     }
 }
 
-console.log(getComputerChoice());
-console.log(getHumanChoice());
+function playRound(humanChoice, computerChoice) {
+  const human = humanChoice
+  const computer = computerChoice
+  
+  if (human === computer) {
+    console.log("You drew with the clanker ;(");
+    return;
+  } else if((human === "Rock" && computer === "Scissors") || 
+     (human === "Paper" && computer === "Rock") ||
+     (human === "Scissors" && computer === "Paper")) {
+      humanScore++
+      console.log(`You beat the clanker! ;) ${humanChoice} beats ${computerChoice}`);
+      return;
+     } else {
+      computerScore++
+      console.log(`You lost to the clanker! >:( ${computerChoice} beats ${humanChoice}`);
+      return;
+     }
+}
+
+const humanSelection = getHumanChoice();
+const computerSelection = getComputerChoice();
+
+playRound(humanSelection, computerSelection);
+
+console.log(computerSelection);
+console.log(humanSelection);
